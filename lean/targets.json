@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-003659-9A0B-PolettiniPinnedTreeSpan",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every graph and every choice of $n$ pinned reversible edges satisfying the assumptions, do the deletion-constriction vectors indexed by all roots satisfy\n\n$$\\dim_{\\mathbb{R}}\\operatorname{span}_{\\mathbb{R}}\\{\\tau_x\\mid x\\in X\\}=n+1\\,?$$",
+          "title": "Polettini–Harunari–Dal Cengio–Lecomte conjecture on the span of rooted spanning-tree vectors",
+          "value": "The conjecture asks whether the number of pinned edges alone determines the span dimension despite the exponential number of pin-status coordinates."
+        },
+        "zh": {
+          "statement": "对每个符合假设的图和每组 $n$ 条指定可逆边，由所有根索引的删除–约束向量是否都满足\n\n$$\\dim_{\\mathbb{R}}\\operatorname{span}_{\\mathbb{R}}\\{\\tau_x\\mid x\\in X\\}=n+1\\,?$$",
+          "title": "Polettini–Harunari–Dal Cengio–Lecomte 有根生成树向量张成空间维数猜想",
+          "value": "每增加一条指定边，状态坐标数就乘以三。该猜想问，张成空间的维数是否仅由指定边的条数决定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matteo Polettini",
+          "Pedro E. Harunari",
+          "Sara Dal Cengio",
+          "Vivien Lecomte"
+        ],
+        "locator": "arXiv:2407.16093v1, §1, p. 2, final paragraph, and §4, pp. 17–18. The coordinate definition is §2.1, Definition 1 and Eq. (7), p. 6.",
+        "path": "README.md",
+        "prior_credit": "Polettini, Harunari, Dal Cengio, and Lecomte posed the span conjecture in arXiv:2407.16093v1. The TrureTuring project supplies a Lean refutation using a unit-rate four-vertex complete graph with three triangle pins and a strongly connected graph after deletion.",
+        "revision": "d30f8f1ef62b713fd803f3d6264ad1dd020f69a3",
+        "sha256": "6a607c39746f459482ff334b42e04db0822320b40fb6970c27251f9b8a309384"
+      },
+      "state": "preparing",
+      "target_digest": "b9c1a39f724558d1465560f3e65b0040fe798649f8f451ee49d8515d1ca15596"
+    }
+  }
 }
