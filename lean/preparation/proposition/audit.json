@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Natural numbers allow zero pins and the empty labelled vertex set in the frozen formal convention.",
+      "clause": "finite-vertices-and-rates",
+      "conclusion": "The dimension equality is conditional on the remaining graph and pin hypotheses for each choice of rates.",
+      "definitions": "Labelling the vertices by Fin N allows the positive edge weights of §2.1 to be extended by zero to a rate function on ordered pairs.",
+      "dependencies": "The enumeration uses finite vertex labels, natural numbers and Mathlib real numbers.",
+      "hypotheses": "The pointwise inequality applies to every ordered pair, with positivity reserved for pairs that represent arcs.",
+      "nonvacuity": "A nonempty graph with positive weights on its arcs and zero rates on absent arcs realizes this domain.",
+      "quantifiers": "The target ranges over every natural number of vertices and pins, and every real rate function subject to nonnegativity.",
+      "scope_and_credit": "Section 2.1 gives the weighted directed graph, and the frozen manuscript chooses its finite labelled presentation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reflexive reachability permits the length-zero path from each vertex to itself.",
+      "clause": "positive-arc-reachability",
+      "conclusion": "The dimension assertion ranges over graphs satisfying this directed reachability condition.",
+      "definitions": "The reflexive transitive closure of positive-rate arcs represents the finite directed paths of nonzero weight in §2.1.",
+      "dependencies": "The closure operates on the positive-rate relation, and nonnegativity identifies zero with an absent arc.",
+      "hypotheses": "The target separately requires irreducibility of the original rate graph before it imposes the pin hypotheses.",
+      "nonvacuity": "The unit-rate bidirected complete graph in the pinned upstream witness has paths between all vertex pairs.",
+      "quantifiers": "Reachability is required for every ordered pair of vertices of the same finite graph.",
+      "scope_and_credit": "The formulation follows the ordered-pair condition stated on p. 6 of the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Swapping the endpoints changes the reference direction and exchanges the forward and backward coordinates for that pin.",
+      "clause": "distinct-reversible-pins",
+      "conclusion": "Each admissible list contributes n reversible edges to the coordinate construction and the dimension formula.",
+      "definitions": "The ordered pair fixes the reference direction, and Sym2.mk represents the underlying unordered edge.",
+      "dependencies": "The pin predicate uses endpoint projections, strict positivity of rates and injectivity into symmetric pairs.",
+      "hypotheses": "The endpoints must differ and have positive rates in both directions, and Sym2 injectivity forbids duplicate unordered pins.",
+      "nonvacuity": "The three sides of the upstream triangle are distinct unordered edges with positive rates in both directions.",
+      "quantifiers": "The target quantifies over every pin list and checks the conditions for every index in Fin n.",
+      "scope_and_credit": "Sections 1 and 2.1 give reversible edges and their orientation convention. The finite simple edge set supports distinct pin choices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty pin list deletes no arcs, so the two reachability premises then coincide.",
+      "clause": "irreducibility-after-deletion",
+      "conclusion": "The claimed equality is required on the subfamily of graphs that satisfy post-deletion irreducibility.",
+      "definitions": "A matched ordered pair receives zero rate in either orientation, while every other rate is retained.",
+      "dependencies": "The deletion function uses the oriented pin list and the same positive-arc closure as the original graph.",
+      "hypotheses": "The last implication premise of wishpool_target_prop applies Irreducible to deletePins r pins.",
+      "nonvacuity": "Deleting the three triangle edges from the upstream bidirected complete graph leaves a bidirected star.",
+      "quantifiers": "Each ordered pair is checked against all pin indices, and reachability after deletion is required for every vertex pair.",
+      "scope_and_credit": "Section 3.1 p. 13 states this safeguard for two pins. The registered general-n target explicitly imposes it for every n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fixed point at the root represents termination. A non-root cycle would prevent its vertices from reaching the root.",
+      "clause": "rooted-tree-arcs",
+      "conclusion": "The arc test Contains excludes the root from arc sources, and the weight product uses precisely the actual non-root arcs.",
+      "definitions": "Each non-root vertex has one outgoing positive-rate parent arc and reaches the fixed root, yielding a rooted spanning tree.",
+      "dependencies": "The encoding uses finite functions, function iteration and the separate Contains predicate for real tree arcs.",
+      "hypotheses": "The parent map is admitted only if the rate and reachability requirements hold at the prescribed vertices.",
+      "nonvacuity": "For a one-vertex graph the identity parent map satisfies the rooted-tree predicate and contributes the empty product.",
+      "quantifiers": "For each root, the definition ranges over all parent maps and requires each vertex to reach that root under iteration.",
+      "scope_and_credit": "Section 2.1 p. 6 directs each tree edge along the unique path to the root and defines the weight as a product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty pin list has one empty assignment. A status with no admissible tree still indexes a coordinate with value zero.",
+      "clause": "pin-status-coordinates",
+      "conclusion": "A real-valued function on the status assignments is the coordinate vector, with three choices per pin and hence three to the nth coordinates.",
+      "definitions": "HasStatus maps none to forbidding both arcs, some true to requiring only the reference arc, and some false to requiring only its reverse.",
+      "dependencies": "Option Bool provides the three statuses. Contains and HasStatus implement the exclusions and forced orientations.",
+      "hypotheses": "The pin list admits two distinct positive-rate orientations per pin and fixes which orientation counts as forward.",
+      "nonvacuity": "Deletion irreducibility makes the all-absent status realizable at each existing vertex by a rooted tree of the remaining graph.",
+      "quantifiers": "The coordinate construction applies to each root and each function assigning a status to every pin index.",
+      "scope_and_credit": "Section 3.1 Eq. (28) gives the two-pin instance and §4 Eq. (43) gives the coordinate count for general n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty sum is zero. Erasing the root gives an empty product of one for the one-vertex tree.",
+      "clause": "conditioned-weight-sum",
+      "conclusion": "The result of the finite sum is the real coordinate of the conditioned rooted spanning-tree vector.",
+      "definitions": "The filter implements the forbidden and required arc sets of Definition 1. Each accepted tree contributes its full rate product.",
+      "dependencies": "Finset.univ enumerates finite parent maps, the filter selects the trees and the product enumerates the non-root vertices.",
+      "hypotheses": "Only parent maps satisfying rootedness and the selected status at every pin enter the coordinate sum.",
+      "nonvacuity": "When a status admits a rooted tree, that tree contributes a strictly positive product of its tree-arc rates.",
+      "quantifiers": "For each root and status assignment the sum runs over every parent map satisfying both defining predicates.",
+      "scope_and_credit": "Definition 1 and Eq. (7) on p. 6 use the weighted sum, and Eq. (8) separately describes the rescaled polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal Lean convention admits the empty vertex set with zero pins and an empty family of root vectors. The upstream witness has four vertices.",
+      "clause": "all-roots-span-equality",
+      "conclusion": "Real finrank is equated to n + 1 in the positive target. The fixed upstream theorem proves the negation of this universal claim.",
+      "definitions": "The range of the root-to-vector function collects the vectors for all vertices, and Submodule.span takes their real linear span.",
+      "dependencies": "Module.finrank applies to the real span of the range in the finite-dimensional space of real functions on pin statuses.",
+      "hypotheses": "Every rate, original connectivity, pin validity, pin distinctness and post-deletion connectivity premise precedes the equality.",
+      "nonvacuity": "The upstream witness has four root vectors and satisfies all graph and pin premises. The equality in that instance would require dimension four.",
+      "quantifiers": "The stated equality must hold for every admissible number of vertices, number of pins, rate function and pin list.",
+      "scope_and_credit": "The four paper authors pose the equality in §1 and revisit it in §4. The later TrureTuring theorem supplies the formal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "651e3125624a515e268ee187ca9742d33da110b6572518909e79bbc10452a611",
+  "repository": "lean4human/L4H-20261210-003659-9A0B-PolettiniPinnedTreeSpan",
+  "reviewer_operation": "site-review-OIN-3n__zpOWf3-huzKirX3NEwV-V3vdbHRKaqn6Zz0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target cover the graph and pin quantifiers, the original and post-deletion connectivity conditions, root-directed parent maps, definition of all status coordinates by conditioned tree weights, and the exact real span dimension. Section 1 supplies the conjecture, §2.1 and Eqs. (7), (28) and (43) supply the constructions, and §3.1 provides the local provenance of the post-deletion hypothesis made explicit in the frozen general-n formulation. The fixed declaration refutes this formulation on a nonempty admissible graph.",
+  "source_digest": "6a607c39746f459482ff334b42e04db0822320b40fb6970c27251f9b8a309384",
+  "target_id": "proposition"
+}
