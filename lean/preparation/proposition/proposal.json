@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N$ and $n$ be natural numbers and $X=\\{0,\\ldots,N-1\\}$ be the vertex set. For each ordered pair $(a,b)$ let $r(a,b)$ be a nonnegative real rate.",
+      "id": "finite-vertices-and-rates",
+      "lean_fragment": "∀ (N n : ℕ) (r : Fin N → Fin N → ℝ) (pins : Fin n → Fin N × Fin N),\n    (∀ a b, 0 ≤ r a b) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph has a directed arc from $a$ to $b$ when $r(a,b)>0$. Assume every vertex is reachable from every other vertex by directed arcs.",
+      "id": "positive-arc-reachability",
+      "lean_fragment": "∀ x y, Relation.ReflTransGen (fun a b => 0 < r a b) x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose $n$ distinct unordered edges with different endpoints, each with positive rates in both directions. Fix a reference orientation for each chosen edge, called a pinned edge.",
+      "id": "distinct-reversible-pins",
+      "lean_fragment": "(∀ i, (pins i).1 ≠ (pins i).2 ∧ 0 < r (pins i).1 (pins i).2 ∧\n      0 < r (pins i).2 (pins i).1) →\n    Function.Injective (fun i => Sym2.mk (pins i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume directed reachability between all pairs still holds after setting both rates of every pinned edge to zero.",
+      "id": "irreducibility-after-deletion",
+      "lean_fragment": "fun a b => if ∃ i, (pins i = (a, b) ∨ pins i = (b, a)) then 0 else r a b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each tree arc points along the path toward the root, and its tree's weight is the product of the rates of its arcs.",
+      "id": "rooted-tree-arcs",
+      "lean_fragment": "p x = x ∧ (∀ v, v ≠ x → 0 < r v (p v)) ∧ ∀ v, ∃ k, p^[k] v = x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each root $x\\in X$, define $\\tau_x\\in\\mathbb{R}^{3^n}$ using one coordinate for each assignment of statuses to the $n$ pins. A status specifies absence, presence in the reference direction, or presence in the reverse direction.",
+      "id": "pin-status-coordinates",
+      "lean_fragment": "    (Fin n → Option Bool) → ℝ :=\n  fun s => ∑ p ∈ Finset.univ.filter (fun p : Fin N → Fin N =>\n      PolettiniPinnedTreeSpan.IsRootedTree r x p ∧\n        ∀ i, PolettiniPinnedTreeSpan.HasStatus x p (pins i) (s i)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coordinate sums the weights of all spanning trees rooted at $x$ that realize the assignment. Each tree arc points along the path toward the root, and its tree's weight is the product of the rates of its arcs. The empty product is one.",
+      "id": "conditioned-weight-sum",
+      "lean_fragment": "  fun s => ∑ p ∈ Finset.univ.filter (fun p : Fin N → Fin N =>\n      PolettiniPinnedTreeSpan.IsRootedTree r x p ∧\n        ∀ i, PolettiniPinnedTreeSpan.HasStatus x p (pins i) (s i)),\n    ∏ v ∈ Finset.univ.erase x, r v (p v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every graph and every choice of $n$ pinned reversible edges satisfying the assumptions, do the deletion-constriction vectors indexed by all roots satisfy\n\n$$\\dim_{\\mathbb{R}}\\operatorname{span}_{\\mathbb{R}}\\{\\tau_x\\mid x\\in X\\}=n+1\\,?$$",
+      "id": "all-roots-span-equality",
+      "lean_fragment": "Module.finrank ℝ (Submodule.span ℝ (Set.range (PolettiniPinnedTreeSpan.tau r pins))) = n + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d30f8f1ef62b713fd803f3d6264ad1dd020f69a3",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition gives a finite real-rate formulation of the proposed dimension equality with irreducibility after deleting the pins. A later TrureTuring formalization refutes it using three triangle pins on the unit-rate complete digraph on four vertices.",
+      "credit": "Matteo Polettini, Pedro E. Harunari, Sara Dal Cengio, and Vivien Lecomte posed the conjecture in arXiv:2407.16093v1. The pinned TrureTuring declaration result supplies the subsequent formal refutation.",
+      "motivation": "The authors ask whether the number of reversible pins controls the span of rooted tree vectors even though each new pin triples their number of coordinates.",
+      "statement": "For every graph and every choice of $n$ pinned reversible edges satisfying the assumptions, do the deletion-constriction vectors indexed by all roots satisfy\n\n$$\\dim_{\\mathbb{R}}\\operatorname{span}_{\\mathbb{R}}\\{\\tau_x\\mid x\\in X\\}=n+1\\,?$$",
+      "title": "Polettini–Harunari–Dal Cengio–Lecomte conjecture on the span of rooted spanning-tree vectors"
+    },
+    "zh": {
+      "contribution": "本站用有限顶点集和实速率表述维数等式，要求删去全部指定边后仍强连通。TrureTuring 随后给出形式化否证，在单位速率四顶点双向完全图中指定同一三角形的三条边。",
+      "credit": "Matteo Polettini、Pedro E. Harunari、Sara Dal Cengio 与 Vivien Lecomte 在 arXiv:2407.16093v1 提出猜想。固定版本的 TrureTuring 声明 result 给出后续形式化否证。",
+      "motivation": "每增加一条指定可逆边，状态坐标数就乘以三。论文据此询问，以各顶点为根的生成树向量是否仍只张成由指定边数决定的低维空间。",
+      "statement": "对每个符合假设的图和每组 $n$ 条指定可逆边，由所有根索引的删除–约束向量是否都满足\n\n$$\\dim_{\\mathbb{R}}\\operatorname{span}_{\\mathbb{R}}\\{\\tau_x\\mid x\\in X\\}=n+1\\,?$$",
+      "title": "Polettini–Harunari–Dal Cengio–Lecomte 有根生成树向量张成空间维数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-003659-9A0B-PolettiniPinnedTreeSpan",
+  "review_scope": {
+    "boundary_cases": "The frozen natural-number convention permits zero pins and an empty vertex set. At zero pins there is one status assignment. At N = 0 the reachability conditions are vacuous, only n = 0 is admissible and the root family is empty. The upstream witness uses N = 4 and n = 3.",
+    "correspondence": {
+      "conclusion": "The vectors over all roots span a real subspace whose finrank equals n + 1. The equality is the proposition registered for either proof direction.",
+      "correspondence": "Positive rates encode the arcs of §2.1. Parent functions encode precisely the rooted arborescences, and the three pin statuses specify the required and forbidden arcs in Eq. (7). The range of tau realizes the root family in the final equality.",
+      "definitions": "Section 2.1 pp. 5–6 defines positive directed edge weights, irreducibility, rooted trees and conditioned tree sums. Eq. (28) on p. 14 specifies the nine two-pin statuses and Eq. (43) on p. 17 gives the general count.",
+      "hypotheses": "The positive arcs form an irreducible finite graph. Pins are distinct reversible edges with different endpoints and a chosen orientation. The frozen formulation uses the §3.1 deletion-connectivity safeguard for every pin count.",
+      "reviewer": "site-review-OIN-3n__zpOWf3-huzKirX3NEwV-V3vdbHRKaqn6Zz0",
+      "scope": "The p. 2 conjecture supplies the general dimension assertion. The freeze adds the post-deletion irreducibility condition from the two-pin discussion on p. 13. The all-reversible case and the suggestion to test graphs larger than 27 vertices are features of the §4 discussion. The fixed witness lies in the all-reversible subfamily and meets post-deletion irreducibility.",
+      "source_statement": "The final paragraph of §1 p. 2 conjectures dimension n + 1 for the span of the 3-to-the-n deletion-constriction vectors. Section 4 pp. 17–18 revisits that conjecture."
+    },
+    "dependencies": "The target imports Mathlib. The prepared Solution.lean imports Target and the pinned TrureTuring module and directly uses result for the negation of the registered claim.",
+    "domains": "The finite graph is labelled by Fin N. Rates are nonnegative real numbers on ordered pairs, with zero representing an absent arc. The pins are oriented representatives of unordered edges indexed by Fin n.",
+    "nonvacuity": "The four-vertex unit-rate bidirected complete graph with the three sides of a triangle pinned meets every premise. Deleting the pins leaves a bidirected star, and the target predicts dimension four for that instance.",
+    "preparer": "site-publication-d30f8f1ef62b713fd803f3d6264ad1dd020f69a3",
+    "reviewer": "site-review-OIN-3n__zpOWf3-huzKirX3NEwV-V3vdbHRKaqn6Zz0",
+    "source_sha256": "6a607c39746f459482ff334b42e04db0822320b40fb6970c27251f9b8a309384",
+    "target_digest": "b9c1a39f724558d1465560f3e65b0040fe798649f8f451ee49d8515d1ca15596"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matteo Polettini",
+      "Pedro E. Harunari",
+      "Sara Dal Cengio",
+      "Vivien Lecomte"
+    ],
+    "locator": "arXiv:2407.16093v1, §1, p. 2, final paragraph, and §4, pp. 17–18. The coordinate definition is §2.1, Definition 1 and Eq. (7), p. 6.",
+    "path": "README.md",
+    "prior_credit": "Polettini, Harunari, Dal Cengio, and Lecomte posed the span conjecture in arXiv:2407.16093v1. The TrureTuring project supplies a Lean refutation using a unit-rate four-vertex complete graph with three triangle pins and a strongly connected graph after deletion.",
+    "revision": "d30f8f1ef62b713fd803f3d6264ad1dd020f69a3",
+    "sha256": "6a607c39746f459482ff334b42e04db0822320b40fb6970c27251f9b8a309384"
+  },
+  "source_digest": "6a607c39746f459482ff334b42e04db0822320b40fb6970c27251f9b8a309384",
+  "sources": {
+    "README.md": {
+      "sha256": "6a607c39746f459482ff334b42e04db0822320b40fb6970c27251f9b8a309384"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Classical\n\n/-- Every vertex is reachable from every other vertex along positive-rate arcs. -/\ndef PolettiniPinnedTreeSpan.Irreducible {N : ℕ} (r : Fin N → Fin N → ℝ) : Prop :=\n  ∀ x y, Relation.ReflTransGen (fun a b => 0 < r a b) x y\n\n/-- A parent map points each non-root vertex toward the root along a graph arc. -/\ndef PolettiniPinnedTreeSpan.IsRootedTree {N : ℕ}\n    (r : Fin N → Fin N → ℝ) (x : Fin N) (p : Fin N → Fin N) : Prop :=\n  p x = x ∧ (∀ v, v ≠ x → 0 < r v (p v)) ∧ ∀ v, ∃ k, p^[k] v = x\n\n/-- The parent map uses the oriented arc `u → v` at a non-root vertex. -/\ndef PolettiniPinnedTreeSpan.Contains {N : ℕ}\n    (x : Fin N) (p : Fin N → Fin N) (u v : Fin N) : Prop :=\n  u ≠ x ∧ p u = v\n\n/-- The pin is absent, used forward, or used backward. -/\ndef PolettiniPinnedTreeSpan.HasStatus {N : ℕ}\n    (x : Fin N) (p : Fin N → Fin N) (e : Fin N × Fin N) : Option Bool → Prop\n  | none => ¬ PolettiniPinnedTreeSpan.Contains x p e.1 e.2 ∧\n      ¬ PolettiniPinnedTreeSpan.Contains x p e.2 e.1\n  | some true => PolettiniPinnedTreeSpan.Contains x p e.1 e.2 ∧\n      ¬ PolettiniPinnedTreeSpan.Contains x p e.2 e.1\n  | some false => PolettiniPinnedTreeSpan.Contains x p e.2 e.1 ∧\n      ¬ PolettiniPinnedTreeSpan.Contains x p e.1 e.2\n\n/-- Each coordinate sums tree weights over all trees with its specified pin statuses. -/\nnoncomputable def PolettiniPinnedTreeSpan.tau {N n : ℕ}\n    (r : Fin N → Fin N → ℝ) (pins : Fin n → Fin N × Fin N) (x : Fin N) :\n    (Fin n → Option Bool) → ℝ :=\n  fun s => ∑ p ∈ Finset.univ.filter (fun p : Fin N → Fin N =>\n      PolettiniPinnedTreeSpan.IsRootedTree r x p ∧\n        ∀ i, PolettiniPinnedTreeSpan.HasStatus x p (pins i) (s i)),\n    ∏ v ∈ Finset.univ.erase x, r v (p v)\n\n/-- Deletion sets the rates of both orientations of each pin to zero. -/\nnoncomputable def PolettiniPinnedTreeSpan.deletePins {N n : ℕ}\n    (r : Fin N → Fin N → ℝ) (pins : Fin n → Fin N × Fin N) : Fin N → Fin N → ℝ :=\n  fun a b => if ∃ i, (pins i = (a, b) ∨ pins i = (b, a)) then 0 else r a b\n\n/-- The root-indexed vectors span a real space of dimension `n + 1`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N n : ℕ) (r : Fin N → Fin N → ℝ) (pins : Fin n → Fin N × Fin N),\n    (∀ a b, 0 ≤ r a b) → PolettiniPinnedTreeSpan.Irreducible r →\n    (∀ i, (pins i).1 ≠ (pins i).2 ∧ 0 < r (pins i).1 (pins i).2 ∧\n      0 < r (pins i).2 (pins i).1) →\n    Function.Injective (fun i => Sym2.mk (pins i)) →\n    PolettiniPinnedTreeSpan.Irreducible (PolettiniPinnedTreeSpan.deletePins r pins) →\n    Module.finrank ℝ (Submodule.span ℝ (Set.range (PolettiniPinnedTreeSpan.tau r pins))) = n + 1\n",
+    "state": "preparing",
+    "target_digest": "b9c1a39f724558d1465560f3e65b0040fe798649f8f451ee49d8515d1ca15596"
+  },
+  "target_id": "proposition"
+}
