@@ -24,6 +24,30 @@
           "value": "每增加一条指定边，状态坐标数就乘以三。该猜想问，张成空间的维数是否仅由指定边的条数决定。"
         }
       },
+      "review": {
+        "boundary_cases": "The frozen natural-number convention permits zero pins and an empty vertex set. At zero pins there is one status assignment. At N = 0 the reachability conditions are vacuous, only n = 0 is admissible and the root family is empty. The upstream witness uses N = 4 and n = 3.",
+        "correspondence": {
+          "conclusion": "The vectors over all roots span a real subspace whose finrank equals n + 1. The equality is the proposition registered for either proof direction.",
+          "correspondence": "Positive rates encode the arcs of §2.1. Parent functions encode precisely the rooted arborescences, and the three pin statuses specify the required and forbidden arcs in Eq. (7). The range of tau realizes the root family in the final equality.",
+          "definitions": "Section 2.1 pp. 5–6 defines positive directed edge weights, irreducibility, rooted trees and conditioned tree sums. Eq. (28) on p. 14 specifies the nine two-pin statuses and Eq. (43) on p. 17 gives the general count.",
+          "hypotheses": "The positive arcs form an irreducible finite graph. Pins are distinct reversible edges with different endpoints and a chosen orientation. The frozen formulation uses the §3.1 deletion-connectivity safeguard for every pin count.",
+          "reviewer": "site-review-OIN-3n__zpOWf3-huzKirX3NEwV-V3vdbHRKaqn6Zz0",
+          "scope": "The p. 2 conjecture supplies the general dimension assertion. The freeze adds the post-deletion irreducibility condition from the two-pin discussion on p. 13. The all-reversible case and the suggestion to test graphs larger than 27 vertices are features of the §4 discussion. The fixed witness lies in the all-reversible subfamily and meets post-deletion irreducibility.",
+          "source_statement": "The final paragraph of §1 p. 2 conjectures dimension n + 1 for the span of the 3-to-the-n deletion-constriction vectors. Section 4 pp. 17–18 revisits that conjecture."
+        },
+        "dependencies": "The target imports Mathlib. The prepared Solution.lean imports Target and the pinned TrureTuring module and directly uses result for the negation of the registered claim.",
+        "domains": "The finite graph is labelled by Fin N. Rates are nonnegative real numbers on ordered pairs, with zero representing an absent arc. The pins are oriented representatives of unordered edges indexed by Fin n.",
+        "evidence": {
+          "audit_sha256": "197d63f794c34b0bf9cb7f83362498f68c58cb85a0a2e7cd2a062577366773c5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "651e3125624a515e268ee187ca9742d33da110b6572518909e79bbc10452a611"
+        },
+        "nonvacuity": "The four-vertex unit-rate bidirected complete graph with the three sides of a triangle pinned meets every premise. Deleting the pins leaves a bidirected star, and the target predicts dimension four for that instance.",
+        "preparer": "site-publication-d30f8f1ef62b713fd803f3d6264ad1dd020f69a3",
+        "reviewer": "site-review-OIN-3n__zpOWf3-huzKirX3NEwV-V3vdbHRKaqn6Zz0",
+        "source_sha256": "6a607c39746f459482ff334b42e04db0822320b40fb6970c27251f9b8a309384",
+        "target_digest": "b9c1a39f724558d1465560f3e65b0040fe798649f8f451ee49d8515d1ca15596"
+      },
       "source": {
         "authors": [
           "Matteo Polettini",
@@ -37,7 +61,7 @@
         "revision": "d30f8f1ef62b713fd803f3d6264ad1dd020f69a3",
         "sha256": "6a607c39746f459482ff334b42e04db0822320b40fb6970c27251f9b8a309384"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b9c1a39f724558d1465560f3e65b0040fe798649f8f451ee49d8515d1ca15596"
     }
   }
